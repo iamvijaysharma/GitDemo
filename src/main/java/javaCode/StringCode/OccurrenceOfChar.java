@@ -1,9 +1,7 @@
 package main.java.javaCode.StringCode;
 
 import java.util.Map;
-import java.util.TreeMap;
-
-public class OccurrenceOfChar {
+import java.util.TreeMap;public class OccurrenceOfChar {
     //This will count of occurrence of each char in string
     public static void main(String[] args) {
         String s = "Automation Tester for web";
@@ -23,3 +21,5 @@ public class OccurrenceOfChar {
         System.out.println(map);
     }
 }
+
+

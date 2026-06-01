@@ -15,26 +15,26 @@ public class BrokenLinks {
         WebDriver driver = new ChromeDriver();
         driver.get("https://www.letskodeit.com/practice");
         List<WebElement> links = driver.findElements(By.tagName("a"));
-        System.out.println("Total Links:"+links.size());
+        System.out.println("Total Links:" + links.size());
 
-        for(WebElement link:links ){
+        for (WebElement link : links) {
             String url = link.getAttribute("href");
-            try{
-                if(url==null|url.isEmpty() | url.startsWith("javascript")){
+            try {
+                if (url == null | url.isEmpty() | url.startsWith("javascript")) {
                     continue;
                 }
-                HttpURLConnection con= (HttpURLConnection)(new URL(url).openConnection());
+                HttpURLConnection con = (HttpURLConnection) (new URL(url).openConnection());
                 con.setRequestMethod("HEAD");
                 con.connect();
                 int responseCode = con.getResponseCode();
-                if(responseCode>=400){
-                    System.out.println("Broken Link:"+url);
-                }else {
-                    System.out.println("Valid Links:"+url);
+                if (responseCode >= 400) {
+                    System.out.println("Broken Link:" + url);
+                } else {
+                    System.out.println("Valid Links:" + url);
                 }
 
-            }catch (Exception e){
-                System.out.println("Error:"+url +"Exception:"+e.getMessage());
+            } catch (Exception e) {
+                System.out.println("Error:" + url + "Exception:" + e.getMessage());
             }
         }
         driver.close();
