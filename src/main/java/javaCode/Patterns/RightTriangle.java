@@ -1,7 +1,5 @@
 package main.java.javaCode.Patterns;
 
-import java.util.regex.Pattern;
-
 /*
  *
  **
@@ -9,7 +7,7 @@ import java.util.regex.Pattern;
  ****
  *****
  */
-public class StarPattern1 {
+public class RightTriangle {
     public static void main(String[] args) {
 //        patter1();
         patter2();
